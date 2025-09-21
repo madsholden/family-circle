@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>{{ p.name }}</title>
+    <style>
+        body {
+            background: #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+<script type="text/javascript">
+    var person_id = {{ p.person_id }};
+</script>
+
+<h2>{{ p.name }}</h2>
+
+<p>
+    <a href="/tree/{{ p.person_id }}">Family Tree</a><br>
+</p>
+
+<p>
+    Birth: {{ p.pretty_date_of_birth() }}<br>
+    Death: {{ p.pretty_date_of_death() }}
+</p>
+
+<p>
+    Father:
+    {% if p.father %}
+        <a href="/details/{{ p.father.person_id }}">{{ p.father.name }}</a>
+    {% endif %}
+    <br>
+    Mother:
+    {% if p.mother %}
+        <a href="/details/{{ p.mother.person_id }}">{{ p.mother.name }}</a><br>
+    {% endif %}
+</p>
+
+<p>
+{% for child in p.children %}
+    Child: <a href="/details/{{ child.person_id }}">{{ child.name }}</a><br>
+{% endfor %}
+</p>
+
+<p>
+{% for partner in p.partners %}
+    Partner: <a href="/details/{{ partner.person_id }} ">{{ partner.name }}</a><br>
+{% endfor %}
+</p>
+
+<p>
+{% for sibling in p.siblings %}
+    {% if sibling.gender %}
+        Brother: <a href="/details/{{ sibling.person_id }}">{{ sibling.name }}</a><br>
+    {% else %}
+        Sister: <a href="/details/{{ sibling.person_id }}">{{ sibling.name }}</a><br>
+    {% endif %}
+{% endfor %}
+</p>
+
+{% if p.info %}
+<p>
+    {{ p.info }}
+</p>
+{% endif %}
+
+{% for image in p.images %}
+    <p><img src="{{ image }}"><p>
+{% endfor %}
+
+</body>
+</html>

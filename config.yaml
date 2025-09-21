@@ -1,0 +1,15 @@
+server:
+  server.socket_port: 8080
+  server.socket_host: "0.0.0.0"
+  request.show_tracebacks: False
+  response.headers.server: http
+
+app:
+  /:
+    tools.proxy.on: True
+  /static:
+    tools.staticdir.on: True
+    tools.staticdir.dir: "{{ here }}/static"
+
+s3:
+  bucket: "s3-bucket-name"

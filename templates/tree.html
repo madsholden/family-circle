@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>{{ p.name }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/static/tree.css" />
+</head>
+
+<body>
+
+<input id="rotation-slider" type="range" min="0" max="360" value="0" oninput="rotate(this.value)" onchange="rotate(this.value)" />
+<div class="viewer no-select" id="viewer">
+    <svg width="5000" height="5000" id="svgcontext"></svg>
+</div>
+
+<script>
+    var person_id = {{ p.person_id }};
+</script>
+<script type="text/javascript" src="/static/tree.js"></script>
+
+</body>
+</html>
